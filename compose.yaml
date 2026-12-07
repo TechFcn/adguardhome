@@ -1,0 +1,22 @@
+services:
+  adguardhome:
+    image: adguard/adguardhome:latest
+    container_name: adguardhome
+    restart: unless-stopped
+    networks:
+      lan:
+        ipv4_address: #IP
+    volumes:
+      - ./work:/opt/adguardhome/work
+      - ./conf:/opt/adguardhome/conf
+    # No ports: section; the container has its own LAN IP.
+
+  networks:
+    lan:
+    driver: macvlan
+    driver_opts:
+      parent: ens18 #Ethernet Port
+    ipam:
+      config:
+        - subnet: #subnet
+          gateway: #gateway
