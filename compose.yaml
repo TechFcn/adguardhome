@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     networks:
       lan:
-        ipv4_address: #IP
+        ipv4_address: ${ADGUARD_IP}
     volumes:
       - ./work:/opt/adguardhome/work
       - ./conf:/opt/adguardhome/conf
@@ -15,8 +15,8 @@ services:
     lan:
     driver: macvlan
     driver_opts:
-      parent: ens18 #Ethernet Port
+      parent: ${PARENT_INTERFACE} 
     ipam:
       config:
-        - subnet: #subnet
-          gateway: #gateway
+        - subnet: ${LAN_SUBNET} 
+          gateway: ${LAN_GATEWAY}
